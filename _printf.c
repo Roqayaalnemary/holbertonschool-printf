@@ -14,12 +14,14 @@ int print_string(char *str)
 
 	if (str == NULL)
 		str = "(null)";
+
 	while (str[count] != '\0')
 	{
 		if (write(1, &str[count], 1) == -1)
 			return (-1);
 		count++;
 	}
+
 	return (count);
 }
 
@@ -58,6 +60,7 @@ int handle_format(va_list args, char specifier)
 	}
 	if (specifier == '%')
 		return (print_char('%'));
+
 	return (-2);
 }
 
@@ -74,9 +77,14 @@ int _printf(const char *format, ...)
 
 	if (format == NULL)
 		return (-1);
+
 	va_start(args, format);
+
 	while (format[i] != '\0')
 	{
+		if (format[i] == '%' && format[i + 1] == '\0')
+			break;
+
 		if (format[i] == '%' && format[i + 1] != '\0')
 		{
 			printed = handle_format(args, format[i + 1]);
@@ -85,15 +93,20 @@ int _printf(const char *format, ...)
 			i++;
 		}
 		else
+		{
 			printed = print_char(format[i]);
+		}
+
 		if (printed == -1)
 		{
 			va_end(args);
 			return (-1);
 		}
+
 		count += printed;
 		i++;
 	}
+
 	va_end(args);
 	return (count);
 }
