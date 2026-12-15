@@ -243,3 +243,143 @@ The format string parser is the central control mechanism of this printf impleme
 It scans the input string, detects conversion specifiers, dispatches the appropriate printing functions, handles unknown specifiers, and tracks the number of printed characters.
 
 The separation between `_printf`, `handle_percent`, and `handle_format` makes the parsing logic easier to understand and maintain.
+
+
+# Task 3: AI-Assisted Code Review
+
+## 1. Review Objective
+
+The objective of this task was to use an AI tool as a code reviewer rather than as a code author or refactoring tool.
+
+The AI was asked to review the complete four-file printf implementation without modifying, rewriting, or optimizing the source code.
+
+## 2. Submitted Codebase
+
+The following files were submitted:
+
+- README.md
+- main.h
+- _printf.c
+- print_funcs.c
+
+## 3. Review Scope
+
+The review covered five main areas:
+
+1. Code Structure and Readability.
+2. Logical Correctness.
+3. Memory Safety and Low-Level Concerns.
+4. Edge Cases and Undefined Behavior.
+5. Efficiency and Architectural Decisions.
+
+## 4. Exact Prompts Used
+
+The original review prompt and the supplementary review prompt are preserved exactly as submitted to the AI tool.
+
+[Act as a professional C code reviewer. Your role is strictly limited to reviewing the submitted printf codebase.
+
+Do NOT rewrite, refactor, optimize, or automatically fix any code. Do NOT generate replacement code.
+
+Review the entire codebase and provide detailed feedback on the following areas:
+
+1. Code Structure and Readability
+   - Evaluate the organization of files and functions.
+   - Assess naming conventions, modularity, and readability.
+   - Identify unnecessary complexity or unclear logic.
+
+2. Logical Correctness
+   - Check whether the functions behave as intended.
+   - Examine the format string parsing and conversion specifier handling.
+   - Identify possible logical errors.
+
+3. Memory Safety and Low-Level Concerns
+   - Examine pointer usage, variadic arguments, buffer sizes, and system calls.
+   - Identify possible memory safety problems or unsafe operations.
+
+4. Edge Cases and Undefined Behavior
+   - Consider NULL inputs, empty strings, negative numbers, INT_MIN, unknown specifiers, trailing percent signs, and output failures.
+   - Identify any possible undefined behavior or unhandled cases.
+
+5. Efficiency and Architectural Decisions
+   - Evaluate the use of write(), output buffering, function calls, and the overall design.
+   - Identify architectural trade-offs without proposing code changes.
+
+For every issue you identify:
+- Specify the affected file and function.
+- Explain the concern clearly.
+- Describe its potential impact.
+- Distinguish confirmed bugs from possible risks and design limitations.
+
+Also identify the strengths of the implementation.
+
+At the end, provide:
+- An overall assessment of the codebase.
+- A prioritized list of findings based on severity.
+- Areas that deserve further testing.
+
+Important restrictions:
+- Do not modify any files.
+- Do not provide rewritten functions.
+- Do not generate patches or replacement code.
+- Do not optimize the implementation.
+- This is a code review only, not a coding or refactoring task.
+
+[Thank you for the review. Please provide a supplementary review covering the areas that were not sufficiently analyzed:
+
+1. Code Structure and Readability: evaluate naming, function length, modularity, and maintainability.
+2. Logical Correctness: examine argument consumption, index handling, return values, and format parsing.
+3. Memory Safety and Low-Level Concerns: examine buffer bounds, pointer handling, va_list usage, and write() return-value handling.
+4. Efficiency and Architectural Decisions: analyze one-byte writes, buffering, and architectural trade-offs.
+5. Undefined Behavior: distinguish C standard requirements from implementation-specific behavior, especially for trailing '%' and invalid conversion specifiers.
+
+Please also clarify whether the behavior of print_string when write() returns 0 is handled correctly.
+
+Do not rewrite, refactor, optimize, or modify any code. This is a supplementary code review only.
+
+## 5. AI-Generated Code Review
+
+The AI review identified the following observations:
+
+### Code Structure and Readability
+
+The implementation has a clear separation between parsing, output functions, and shared declarations.
+
+The current architecture is suitable for a small implementation, although extending it to support additional formatting features may increase complexity.
+
+### Logical Correctness
+
+The parser handles format specifiers and advances the format index consistently.
+
+Helper function errors are propagated to the main function.
+
+Unknown specifiers are printed literally instead of being rejected.
+
+### Memory Safety and Low-Level Concerns
+
+The implementation does not use dynamic memory allocation.
+
+The integer conversion handles INT_MIN without directly negating it.
+
+The review identified a limitation in print_string: it checks whether write() returns -1 but does not explicitly handle a return value of zero.
+
+### Edge Cases and Undefined Behavior
+
+The implementation handles NULL format strings, NULL string arguments, negative numbers, and trailing percent signs.
+
+Unknown specifiers are handled through literal output.
+
+### Efficiency and Architectural Decisions
+
+The implementation uses one-byte-at-a-time write() calls.
+
+This approach is simple but can be inefficient because it increases the number of system calls.
+
+### Overall Assessment
+
+The AI described the implementation as a clean, small educational printf implementation with a modular structure, solid basic behavior, and intentional limitations in formatting support.
+
+## 6. Review Outcome
+
+The AI review helped identify implementation strengths, behavioral choices, and areas that deserve additional testing.
+
+No source code was modified during this review task.
