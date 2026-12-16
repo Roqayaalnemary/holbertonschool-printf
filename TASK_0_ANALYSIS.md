@@ -691,3 +691,16 @@ This was an important missing detail because format specifier resolution was the
 The AI described unknown specifier handling as implementation-specific behavior.
 
 That description is broadly understandable, but it should not
+be treated as a guarantee of compatibility with the standard `printf` function.
+
+The implementation follows its own documented behavior by printing an unknown conversion specifier literally. This is a design choice in the custom implementation, not evidence that it fully follows the standard `printf` specification.
+
+A code reviewer should distinguish between behavior required by the project and behavior required by the C standard. The AI identified the fallback behavior, but its explanation needed a clearer distinction between these two expectations.
+
+## 6. Overall Reflection
+
+This review demonstrated that AI-generated feedback can be useful for identifying implementation details, potential weaknesses, and areas that require further investigation. However, the feedback cannot be accepted without independent verification.
+
+By examining the source code and tracing the execution flow, I was able to confirm several observations, identify incomplete explanations, and distinguish actual implementation limitations from confirmed defects.
+
+The most important lesson is that an effective code review requires understanding the code, its constraints, and the relevant C language behavior. AI can support this process, but the final technical judgment must remain with the developer.
