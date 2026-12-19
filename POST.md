@@ -155,3 +155,9 @@ Using AI as a code reviewer provided another perspective on my `printf` implemen
 The experience showed that AI is a useful supporting tool, but it does not replace careful code reading, testing, and independent technical judgment.
 
 A developer must verify the feedback, understand its implications, and decide whether each observation represents a confirmed bug, a potential risk, or an intentional design decision.
+
+1. Repository URL:  
+https://github.com/Roqayaalnemary/holbertonschool-printf
+
+2. Blog Post URL:
+https://www.linkedin.com/pulse/can-ai-reliable-code-reviewer-i-tested-my-own-c-printf-alnemari-wtchf/
